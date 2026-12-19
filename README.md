@@ -39,6 +39,18 @@ docker compose up --build
 - Front: http://127.0.0.1:4200
 - Swagger da API: http://127.0.0.1:8000/swagger
 
+## Software seguro
+
+O texto do chamado pode trazer nome, telefone, e-mail ou número de conta. A tela trata esse conteúdo como dado sensível.
+
+- O front-end não grava o chamado em `localStorage`, `sessionStorage` nem cookie.
+- O texto fica só na memória da página e segue para a API própria em `POST /api/classify`.
+- A tela recusa texto com menos de 10 caracteres e limita o campo a 8000.
+- Os botões de exemplo usam frases fictícias, sem dado pessoal real.
+- Se a API estiver offline, o modo demonstração classifica no próprio navegador e também não persiste o texto.
+- A categoria exibida é sugestão de triagem e deve ser revisada pelo atendente.
+- Em uso real, o atendente não deve colar documento, senha ou número completo de conta sem anonimizar.
+
 ## Estrutura
 
 ```
