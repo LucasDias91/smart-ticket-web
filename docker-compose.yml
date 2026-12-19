@@ -1,0 +1,14 @@
+services:
+  api:
+    build:
+      context: ../smart-ticket-api
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: .
+    ports:
+      - "4200:80"
+    depends_on:
+      - api

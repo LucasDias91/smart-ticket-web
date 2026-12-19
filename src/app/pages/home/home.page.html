@@ -1,0 +1,73 @@
+<section class="page">
+  @if (demoMode()) {
+    <div class="banner">Sem conexão. Mostrando uma classificação de exemplo.</div>
+  } @else if (!modeloCarregado()) {
+    <div class="banner">
+      O modelo treinado ainda não está no back-end. A API está usando o classificador provisório.
+    </div>
+  }
+
+  <div class="search-card">
+    <div>
+      <p class="eyebrow">Triagem de atendimento</p>
+      <h1>Classificar chamado</h1>
+      <p class="lead">Cole o texto do chamado. A API devolve a fila sugerida.</p>
+    </div>
+
+    <div class="samples">
+      @for (sample of samples; track sample.label) {
+        <button mat-stroked-button type="button" (click)="useSample(sample.texto)">
+          {{ sample.label }}
+        </button>
+      }
+    </div>
+
+    <form class="ticket-form" (ngSubmit)="classify()">
+      <mat-form-field appearance="outline" class="ticket-field">
+        <mat-label>Texto do chamado</mat-label>
+        <textarea
+          matInput
+          name="texto"
+          [(ngModel)]="texto"
+          rows="8"
+          maxlength="8000"
+          placeholder="Ex.: Não reconheço essa compra no meu cartão de crédito."
+        ></textarea>
+        <mat-hint align="end">{{ texto.trim().length }}/{{ maxLength }}</mat-hint>
+      </mat-form-field>
+      <button mat-flat-button color="primary" type="submit" [disabled]="loading()">
+        Classificar
+      </button>
+    </form>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">
+      <mat-progress-spinner diameter="42" mode="indeterminate" />
+      <span>Classificando o chamado...</span>
+    </div>
+  }
+
+  @if (!loading() && result(); as prediction) {
+    <article class="result">
+      <p class="eyebrow">Categoria sugerida</p>
+      <h2>{{ prediction.categoria }}</h2>
+      @if (prediction.confianca != null) {
+        <p class="confidence">Confiança: {{ prediction.confianca * 100 | number: '1.0-0' }}%</p>
+      }
+      <p class="aviso">{{ prediction.aviso }}</p>
+    </article>
+  }
+
+  <section class="categories">
+    <h3>Filas disponíveis</h3>
+    <div class="category-grid">
+      @for (category of categories(); track category.nome) {
+        <article>
+          <h4>{{ category.nome }}</h4>
+          <p>{{ category.descricao }}</p>
+        </article>
+      }
+    </div>
+  </section>
+</section>

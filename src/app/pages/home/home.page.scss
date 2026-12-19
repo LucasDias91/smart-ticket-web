@@ -1,0 +1,104 @@
+.page {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.banner {
+  padding: 0.7rem 1rem;
+  border-radius: 0.8rem;
+  background: rgba(94, 234, 212, 0.12);
+  color: #ccfbf1;
+  font-size: 0.9rem;
+}
+
+.search-card,
+.result,
+.categories article {
+  background: rgba(18, 22, 38, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 1.2rem;
+  padding: 1.3rem 1.4rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: #5eead4;
+  margin: 0 0 0.35rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+.lead {
+  margin: 0.6rem 0 0;
+  color: #b7b9c9;
+}
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.ticket-form {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.ticket-field {
+  width: 100%;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #c9cbd8;
+}
+
+.result h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.confidence {
+  margin: 0.5rem 0 0;
+  font-size: 1.1rem;
+}
+
+.aviso {
+  margin: 0.7rem 0 0;
+  color: #b7b9c9;
+}
+
+.categories h3 {
+  margin: 0 0 0.8rem;
+}
+
+.category-grid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.categories article {
+  padding: 1rem 1.1rem;
+}
+
+.categories h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.98rem;
+}
+
+.categories p {
+  margin: 0;
+  color: #b7b9c9;
+  font-size: 0.86rem;
+}
