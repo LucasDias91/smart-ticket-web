@@ -12,7 +12,7 @@ Se a API estiver offline, a tela abre em **modo demonstração**.
 
 ```
 Interface (Angular) --REST POST /api/classify--> API FastAPI
-API FastAPI --> pipeline SVM embarcado (`chamados_pipeline.joblib`)
+API FastAPI --> pipeline SVM embarcado (`smart_ticket_pipeline.joblib`)
 ```
 
 ## Início rápido
